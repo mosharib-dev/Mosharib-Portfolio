@@ -55,7 +55,7 @@ export const skills = {
 export const achievements = [
   "Branch Rank 1 from Semester 1 — University Rank 1 in branch during Semester 4",
   "1st Rank, College Coding Contest — organized by the College Coding Club",
-  "100+ DSA problems solved across LeetCode, GFG, CodeChef, and HackerRank",
+  "150+ DSA problems solved across LeetCode, GFG, CodeChef, and HackerRank",
   "Scholarship for Academic Excellence, 12th grade",
 ];
 
