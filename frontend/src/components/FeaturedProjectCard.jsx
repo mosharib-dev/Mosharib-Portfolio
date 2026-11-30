@@ -132,6 +132,7 @@ export default function FeaturedProjectCard({ project, rank }) {
             </a>
           )}
           {project.stars !== undefined && <span className="readout">★ {project.stars} stars</span>}
+          {project.repoNote && <span className="readout normal-case">{project.repoNote}</span>}
         </div>
       </div>
     </div>

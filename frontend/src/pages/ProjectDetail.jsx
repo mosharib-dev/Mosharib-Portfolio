@@ -65,7 +65,23 @@ export default function ProjectDetail() {
         </div>
       )}
 
-      <div className="mt-12 flex gap-4 font-mono text-sm">
+      {project.caseStudy && (project.caseStudy.problem || project.caseStudy.approach) && (
+        <div className="mt-10 grid gap-5 sm:grid-cols-2">
+          {[["Problem", "problem"], ["Approach", "approach"], ["Tradeoffs", "tradeoffs"], ["Result", "result"]].map(
+            ([label, key]) =>
+              project.caseStudy[key] && (
+                <div key={key}>
+                  <p className="eyebrow">{label}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{project.caseStudy[key]}</p>
+                </div>
+              )
+          )}
+        </div>
+      )}
+
+      {project.repoNote && <p className="readout mt-10 normal-case">{project.repoNote}</p>}
+
+      <div className="mt-6 flex gap-4 font-mono text-sm">
         {project.liveUrl && (
           <a href={project.liveUrl} target="_blank" rel="noreferrer" className="rounded bg-signal px-5 py-3 font-semibold text-base">
             Live demo

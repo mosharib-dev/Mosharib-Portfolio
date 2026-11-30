@@ -17,6 +17,7 @@ const projectSchema = new mongoose.Schema(
     liveUrl: String,
     githubUrl: String,
     repoName: String, // exact GitHub repo name, for matching against the live API when it differs from slug
+    repoNote: String, // optional short note shown next to the links, e.g. "Private repository"
     image: String, // optional explicit screenshot URL/path — overrides auto-generated preview
     featured: { type: Boolean, default: false },
     order: { type: Number, default: 0 },

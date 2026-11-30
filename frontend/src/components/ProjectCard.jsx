@@ -38,6 +38,7 @@ export default function ProjectCard({ project }) {
           </a>
         )}
       </div>
+      {project.repoNote && <p className="readout normal-case">{project.repoNote}</p>}
     </div>
   );
 }

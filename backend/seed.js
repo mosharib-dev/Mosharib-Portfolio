@@ -9,6 +9,39 @@ dotenv.config();
 
 const projects = [
   {
+    slug: "avenor",
+    title: "Avenor",
+    tagline: "AI lease abstraction and property management platform",
+    description:
+      "Avenor turns long commercial lease PDFs into structured, auditable data. It extracts base rent, escalations, CAM terms, renewal options and notice deadlines, attaching the page number and verbatim quote to every value so a reviewer can verify it in seconds. Approved data drives deterministic rent schedules, deadline reminders, exports and a wider property-management workspace. Built as Head of Technology at Ricoz Innovation, leading a 5-member team. Live and in internal testing; no real customers yet.",
+    stack: ["Next.js 16", "React 19", "Tailwind CSS 4", "Node.js", "Express", "MongoDB", "Mongoose", "Anthropic API", "pdfjs", "Docker", "GitHub Actions", "Vercel"],
+    highlights: [
+      "AI extracts 26 lease fields with page citations, verified server-side before human approval",
+      "Benchmark on 10 synthetic leases: 184 of 184 labelled fields correct, 100% of accepted citations found in source text",
+      "29-module REST API with role-based access, organization-scoped data and audit logs",
+      "Rent schedules, key-date reminders, CSV exports, 4-tier plan billing and admin/support consoles",
+      "47 backend test files with CI and Docker",
+    ],
+    caseStudy: {
+      problem:
+        "Commercial leases are long, and the terms that cost money when missed (escalations, CAM caps, renewal notice windows) are buried in clauses. Manual abstraction is slow, spreadsheets do not warn anyone before a notice date passes, and generic AI summaries are not trusted because they cannot show where a number came from.",
+      approach:
+        "The AI extracts and cites; code does the arithmetic. Every AI answer must include a page, a verbatim quote and a confidence score. The server checks that the quote exists in the lease and contains the value, and anything that fails goes to human review. Only approved fields feed the tested rent-schedule, key-date and CAM calculators.",
+      tradeoffs:
+        "Human approval stays mandatory, trading full automation for trust. Scanned PDFs are rejected with a clear error rather than risking bad OCR, and rate limiting is in-memory today, so a shared store is needed before running more than one instance.",
+      result:
+        "A deployed platform with the full upload, extraction, review, approval, calculation and reminder workflow, covered by 47 backend test files. The benchmark used synthetic leases; accuracy on real leases is still to be published.",
+    },
+    liveUrl: "https://avenor-gray.vercel.app/",
+    githubUrl: "",
+    repoNote: "Source repository is private (built under Ricoz Innovation)",
+    repoName: "",
+    image: "",
+    featured: true,
+    order: 1,
+    status: "live",
+  },
+  {
     slug: "interviewai",
     title: "InterviewAI",
     tagline: "AI-powered interview preparation platform",
@@ -36,7 +69,7 @@ const projects = [
     repoName: "AI-Interview-Preparation",
     image: "",
     featured: true,
-    order: 1,
+    order: 2,
     status: "live",
   },
   {
@@ -67,7 +100,7 @@ const projects = [
     repoName: "BankEase---Multi-Role-Bank-Management-System",
     image: "",
     featured: true,
-    order: 2,
+    order: 3,
     status: "live",
   },
 ];
@@ -87,6 +120,39 @@ const posts = [
 // feature list, tech stack, and live link below is pulled from the real
 // repo (README + "About" panel), not GitHub API metadata.
 const verifiedRepos = [
+  {
+    slug: "complaint-analysis",
+    title: "Automatic Customer Complaint Analysis System",
+    tagline: "ML-based complaint classification for SBPDCL (Government of Bihar undertaking)",
+    description:
+      "A full-stack web application built during my internship at SBPDCL that classifies electricity complaints from CSV/Excel files into 14 categories in English, Hindi and Hinglish. Low-confidence predictions are flagged for human review, recurring uncertain complaints are grouped into candidate themes, and results are exported as Excel and PDF reports. Contributed as a collaborator on the team repository.",
+    stack: ["React 19", "TypeScript", "Vite", "Express", "SQLite", "TF-IDF", "Logistic Regression", "KMeans", "ExcelJS", "PDFKit", "JWT"],
+    highlights: [
+      "ML pipeline using TF-IDF, logistic regression and weighted domain rules for English, Hindi and Hinglish text",
+      "Confidence threshold routes uncertain complaints to human review; KMeans groups them into candidate themes",
+      "CSV/XLSX upload, column mapping, progress tracking, filters and category statistics",
+      "Automated Excel and PDF report generation",
+      "JWT authentication with per-user data scoping",
+    ],
+    caseStudy: {
+      problem:
+        "Complaint spreadsheets contain hundreds or thousands of rows with inconsistent wording, abbreviations and mixed-language text. Sorting them by hand is slow and produces inconsistent categories.",
+      approach:
+        "A local TF-IDF and multinomial logistic regression model, with domain-specific rules and cosine-similarity calibration, predicts one of 14 categories and a confidence score. Complaints below the threshold (default 0.40) are marked Review, then grouped with spherical KMeans so analysts can spot recurring themes that may need a new category.",
+      tradeoffs:
+        "The model runs locally for data control, and the design assists staff rather than replacing them: candidate groups are suggestions and uncertain predictions need verification. Storage is local SQLite and disk, which suits a single server rather than horizontal scaling.",
+      result:
+        "An end-to-end workflow from complaint spreadsheet to classified results, review queue and downloadable reports. A held-out evaluation with accuracy and F1 scores has not been run yet, so no accuracy figure is claimed.",
+    },
+    liveUrl: "",
+    githubUrl: "https://github.com/kumarikhushimishra7979-blip/Automatic-customer-complaint-analysis",
+    repoNote: "Collaborator on a public team repository",
+    repoName: "Automatic-customer-complaint-analysis",
+    image: "",
+    featured: false,
+    order: 9,
+    status: "live",
+  },
   {
     slug: "wanderlust-project",
     title: "WanderLust",

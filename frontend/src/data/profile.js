@@ -16,10 +16,33 @@ export const education = {
   school: "Supaul College of Engineering, Supaul",
   degree: "B.Tech, Computer Science Engineering (AI)",
   period: "Jun 2023 – Present",
-  cgpa: "8.99 / 10",
+  cgpa: "8.94 / 10",
 };
 
 export const experience = [
+  {
+    role: "Head of Technology & Project Captain",
+    org: "Ricoz Innovation",
+    orgNote: "Startup-building program",
+    period: "Oct 2026 – Present",
+    points: [
+      "Led a 5-member cross-functional team to deliver Avenor, an AI lease-abstraction and property-management platform, deployed at avenor-gray.vercel.app and in internal testing",
+      "Engineered a Next.js and React frontend with a 29-module REST API and MongoDB; AI extracts 26 lease fields per document with page citations, verified server-side before human approval",
+      "Ran a benchmark on 10 synthetic leases: 184 of 184 labelled fields correct and 100% of accepted citations found in the source text; uncertain fields go to human review",
+      "Implemented rent schedules, reminders, CSV exports, 4-tier plan billing, admin consoles, role-based access and audit logs; wrote 47 backend test files with CI and Docker",
+    ],
+  },
+  {
+    role: "Software Development Intern, IT Department",
+    org: "South Bihar Power Distribution Co. Ltd. (SBPDCL), Patna",
+    orgNote: "Government of Bihar Undertaking",
+    period: "Oct 2026 – Nov 2026",
+    points: [
+      "Designed the Automatic Customer Complaint Analysis System, which classifies electricity complaints from CSV/Excel files into 14 categories",
+      "Developed an ML pipeline using TF-IDF, logistic regression and KMeans clustering for English, Hindi and Hinglish text, flagging low-confidence cases for human review",
+      "Built a React, TypeScript and SQLite application with automated Excel and PDF reports",
+    ],
+  },
   {
     role: "AI Web Development Intern",
     org: "InAmigos Foundation",
@@ -45,17 +68,17 @@ export const experience = [
 ];
 
 export const skills = {
-  Languages: ["Java", "JavaScript", "C", "C++", "HTML5", "CSS3"],
-  "Frameworks & Libraries": ["Node.js", "Express.js", "React.js", "Bootstrap 5", "Tailwind CSS", "EJS"],
-  Databases: ["MongoDB", "MongoDB Atlas", "Mongoose ODM"],
-  "Tools & Platforms": ["Git", "GitHub", "VS Code", "Render", "Hoppscotch", "Vercel"],
+  Languages: ["Java", "JavaScript", "TypeScript", "C", "C++", "HTML5", "CSS3"],
+  "Frameworks & Libraries": ["Node.js", "Express.js", "React.js", "Next.js", "Bootstrap 5", "Tailwind CSS", "EJS"],
+  Databases: ["MongoDB", "MongoDB Atlas", "Mongoose ODM", "SQLite"],
+  "Tools & Platforms": ["Git", "GitHub", "GitHub Actions", "Docker", "VS Code", "Render", "Hoppscotch", "Vercel"],
   "Core CS": ["Data Structures & Algorithms", "OOP", "Operating Systems", "DBMS", "Computer Networks"],
 };
 
 export const achievements = [
   "Branch Rank 1 from Semester 1 — University Rank 1 in branch during Semester 4",
   "1st Rank, College Coding Contest — organized by the College Coding Club",
-  "100+ DSA problems solved across LeetCode, GFG, CodeChef, and HackerRank",
+  "150+ DSA problems solved across LeetCode, GFG, CodeChef, and HackerRank",
   "Scholarship for Academic Excellence, 12th grade",
 ];
 
@@ -85,7 +108,7 @@ export const certifications = [
 // "Right now" — a live-feeling status block, kept short and honest.
 // Update this by hand whenever what you're doing actually changes.
 export const currentStatus = {
-  building: "This portfolio's admin dashboard and diagnostics panels",
+  building: "Avenor, an AI lease-abstraction platform, as Head of Technology at Ricoz Innovation",
   learning: "Angular and PostgreSQL",
   availability: "Open to internships and full-time roles",
 };

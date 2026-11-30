@@ -10,6 +10,34 @@ import GithubStatsStrip from "../components/GithubStatsStrip";
 
 const fallbackFeatured = [
   {
+    slug: "avenor",
+    title: "Avenor",
+    tagline: "AI lease abstraction and property management platform",
+    description:
+      "Avenor turns long commercial lease PDFs into structured, auditable data. It extracts base rent, escalations, CAM terms, renewal options and notice deadlines, attaching the page number and verbatim quote to every value so a reviewer can verify it in seconds. Built as Head of Technology at Ricoz Innovation, leading a 5-member team. Live and in internal testing.",
+    stack: ["Next.js 16", "React 19", "Tailwind CSS 4", "Node.js", "Express", "MongoDB", "Mongoose", "Anthropic API", "pdfjs", "Docker", "GitHub Actions", "Vercel"],
+    highlights: [
+      "AI extracts 26 lease fields with page citations, verified server-side before human approval",
+      "Benchmark on 10 synthetic leases: 184 of 184 labelled fields correct, 100% of accepted citations found in source text",
+      "29-module REST API with role-based access, organization-scoped data and audit logs",
+    ],
+    caseStudy: {
+      problem:
+        "Commercial leases are long, and the terms that cost money when missed are buried in clauses. Generic AI summaries are not trusted because they cannot show where a number came from.",
+      approach:
+        "The AI extracts and cites; code does the arithmetic. Every AI answer includes a page, a verbatim quote and a confidence score; the server verifies the quote and anything uncertain goes to human review before it feeds the rent-schedule and key-date calculators.",
+      tradeoffs:
+        "Human approval stays mandatory, trading full automation for trust. Scanned PDFs are rejected with a clear error rather than risking bad OCR.",
+      result:
+        "A deployed platform with the full upload, extraction, review, approval, calculation and reminder workflow, covered by 47 backend test files. The benchmark used synthetic leases; accuracy on real leases is still to be published.",
+    },
+    liveUrl: "https://avenor-gray.vercel.app/",
+    githubUrl: "",
+    repoNote: "Source repository is private (built under Ricoz Innovation)",
+    status: "live",
+    order: 1,
+  },
+  {
     slug: "interviewai",
     title: "InterviewAI",
     tagline: "AI-powered interview preparation platform",
@@ -33,7 +61,7 @@ const fallbackFeatured = [
     },
     githubUrl: "https://github.com/mosharib-dev/AI-Interview-Preparation",
     status: "live",
-    order: 1,
+    order: 2,
   },
   {
     slug: "bankease",
@@ -59,7 +87,7 @@ const fallbackFeatured = [
     },
     githubUrl: "https://github.com/mosharib-dev/BankEase---Multi-Role-Bank-Management-System",
     status: "live",
-    order: 2,
+    order: 3,
   },
 ];
 
@@ -118,10 +146,10 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-6 py-12">
         <StatusBar
           stats={[
-            { label: "CGPA", value: "8.99", unit: "/10" },
+            { label: "CGPA", value: "8.94", unit: "/10" },
             { label: "DSA SOLVED", value: "100+" },
-            { label: "PROJECTS SHIPPED", value: projectCount ? `${projectCount}` : "8" },
-            { label: "FULL-STACK APPS LIVE", value: "3" },
+            { label: "PROJECTS SHIPPED", value: projectCount ? `${projectCount}` : "10" },
+            { label: "FULL-STACK APPS LIVE", value: "4" },
           ]}
         />
       </section>

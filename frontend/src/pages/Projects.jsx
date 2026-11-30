@@ -55,7 +55,7 @@ export default function Projects() {
         index="03"
         label="Build log"
         title="Projects"
-        sub="Two flagship builds up top, verified project write-ups below that, and the full repository list pulled live from GitHub after that."
+        sub="Three flagship builds up top, verified project write-ups below that, and the full repository list pulled live from GitHub after that."
       />
 
       {loading ? (
