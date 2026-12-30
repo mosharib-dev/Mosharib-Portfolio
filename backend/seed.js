@@ -13,7 +13,7 @@ const projects = [
     title: "Avenor",
     tagline: "AI lease abstraction and property management platform",
     description:
-      "Avenor turns long commercial lease PDFs into structured, auditable data. It extracts base rent, escalations, CAM terms, renewal options and notice deadlines, attaching the page number and verbatim quote to every value so a reviewer can verify it in seconds. Approved data drives deterministic rent schedules, deadline reminders, exports and a wider property-management workspace. Built as Head of Technology at Ricoz Innovation, leading a 5-member team. Live and in internal testing; no real customers yet.",
+      "Avenor turns long commercial lease PDFs into structured, auditable data. It extracts base rent, escalations, CAM terms, renewal options and notice deadlines, attaching the page number and verbatim quote to every value so a reviewer can verify it in seconds. Approved data drives deterministic rent schedules, deadline reminders, exports and a wider property-management workspace. I am a co-founder, building it with a 5-member team. The platform is live; no real customers yet.",
     stack: ["Next.js 16", "React 19", "Tailwind CSS 4", "Node.js", "Express", "MongoDB", "Mongoose", "Anthropic API", "pdfjs", "Docker", "GitHub Actions", "Vercel"],
     highlights: [
       "AI extracts 26 lease fields with page citations, verified server-side before human approval",
@@ -32,9 +32,9 @@ const projects = [
       result:
         "A deployed platform with the full upload, extraction, review, approval, calculation and reminder workflow, covered by 47 backend test files. The benchmark used synthetic leases; accuracy on real leases is still to be published.",
     },
-    liveUrl: "https://avenor-gray.vercel.app/",
+    liveUrl: "https://www.avenororg.cv/",
     githubUrl: "",
-    repoNote: "Source repository is private (built under Ricoz Innovation)",
+    repoNote: "Source repository is private",
     repoName: "",
     image: "",
     featured: true,
@@ -64,7 +64,7 @@ const projects = [
       result:
         "A working end-to-end flow from upload to downloadable, tailored report, with JWT-protected routes so reports are private to the account that generated them.",
     },
-    liveUrl: "",
+    liveUrl: "https://ai-interview-preparation-phi.vercel.app/",
     githubUrl: "https://github.com/mosharib-dev/AI-Interview-Preparation",
     repoName: "AI-Interview-Preparation",
     image: "",
@@ -81,7 +81,6 @@ const projects = [
     stack: ["Node.js", "Express.js", "MongoDB", "EJS", "REST API", "node-cron"],
     highlights: [
       "Auto EMI deduction via node-cron with startup recovery for missed EMIs",
-      "Managed 17+ active loan accounts across role-based dashboards",
       "Seeded with 48 customers, 17 loans, 620 transactions",
       "Generates printable loan letters, statements, and audit logs"
     ],
@@ -95,7 +94,7 @@ const projects = [
       result:
         "Four working role-based dashboards with a functioning approval chain and self-healing scheduled job, seeded and testable end-to-end with realistic demo data (customers, loans, transactions).",
     },
-    liveUrl: "",
+    liveUrl: "https://bank-ease-multi-role-bank-managemen.vercel.app/",
     githubUrl: "https://github.com/mosharib-dev/BankEase---Multi-Role-Bank-Management-System",
     repoName: "BankEase---Multi-Role-Bank-Management-System",
     image: "",
