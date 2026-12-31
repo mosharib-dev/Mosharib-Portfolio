@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
-import { profile, skills } from "../data/profile";
+import useSite from "../data/useSite";
 import StatusBar from "../components/StatusBar";
+import Reveal from "../components/Reveal";
 import client from "../api/client";
 import FeaturedProjectCard from "../components/FeaturedProjectCard";
 import ActivityFeed from "../components/ActivityFeed";
@@ -91,11 +92,19 @@ const fallbackFeatured = [
   },
 ];
 
-const techStrip = [...new Set(Object.values(skills).flat())];
-
 export default function Home() {
   const [featured, setFeatured] = useState(null);
   const [projectCount, setProjectCount] = useState(null);
+
+  const [site] = useSite();
+  const { profile, skills, experience, roles } = site;
+  const techStrip = [...new Set(Object.values(skills).flat())];
+  const [role, setRole] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setRole((r) => r + 1), 2600);
+    return () => clearInterval(t);
+  }, []);
 
   useEffect(() => {
     client
@@ -110,39 +119,33 @@ export default function Home() {
       });
   }, []);
 
+  const h2 = "font-display text-4xl font-semibold tracking-tight text-ink sm:text-6xl";
+  const wrap = "mx-auto max-w-6xl px-6 py-24";
   return (
-    <div>
-      <section className="relative overflow-hidden border-b border-line bg-grid bg-grid">
-        <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
-          <p className="eyebrow animate-fade-in-up flex items-center gap-2">
-            init --profile=mohammad-mosharib
-            <span className="inline-block h-3 w-[7px] animate-pulse bg-signal" />
-          </p>
-          <h1 className="mt-4 max-w-3xl animate-fade-in-up font-display text-4xl font-semibold leading-tight tracking-tight text-ink [animation-delay:120ms] sm:text-6xl">
-            Full-stack developer,
-            <br />
-            <span className="text-signal">building systems that work</span> — not just demos.
+    <div className="overflow-hidden">
+      <section className="mx-auto grid min-h-[88vh] max-w-6xl items-center gap-12 px-6 py-16 lg:grid-cols-[1.5fr_1fr]">
+        <div>
+          <p className="flex items-center gap-2 text-sm text-muted"><span className="h-2 w-2 animate-pulse rounded-full bg-data" />{site.availability}</p>
+          <h1 className="mt-6 font-display text-5xl font-semibold leading-[0.95] tracking-tighter text-ink sm:text-7xl xl:text-8xl">
+            {site.headline.split(" ").map((w, i) => <span key={i} className="word mr-[0.22em]" style={{ animationDelay: `${i * 110}ms` }}>{w}</span>)}
           </h1>
-          <p className="mt-6 max-w-xl animate-fade-in-up text-lg text-muted [animation-delay:240ms]">
-            {profile.summary}
-          </p>
-          <div className="mt-10 flex animate-fade-in-up flex-wrap gap-4 font-mono text-sm [animation-delay:360ms]">
-            <Link
-              to="/projects"
-              className="rounded bg-signal px-5 py-3 font-semibold text-base transition-transform hover:-translate-y-0.5 hover:opacity-90"
-            >
-              View projects
-            </Link>
-            <Link
-              to="/contact"
-              className="rounded border border-line px-5 py-3 text-ink transition-colors hover:border-signal"
-            >
-              Get in touch
-            </Link>
+          <p className="mt-6 text-2xl text-muted">{profile.name}, developing <span key={role} className="word text-signal">{roles[role % roles.length]}</span></p>
+          <p className="mt-4 max-w-xl text-muted">{profile.summary}</p>
+          <div className="mt-10 flex flex-wrap gap-4">
+            <Link to="/contact" className="btn !rounded-full !px-8 !py-4">Hire me</Link>
+            <Link to="/projects" className="btn-ghost !rounded-full !px-8 !py-4">Explore my work</Link>
+          </div>
+          <div className="mt-8 flex gap-6 text-sm text-muted">
+            <a href={profile.github} className="hover:text-signal">GitHub</a>
+            <a href={profile.linkedin} className="hover:text-signal">LinkedIn</a>
+            <a href="/resume.pdf" download className="hover:text-signal">Download resume</a>
           </div>
         </div>
+        <div aria-hidden="true" className="relative mx-auto aspect-square w-full max-w-sm">
+          <div className="orbit absolute inset-0 rounded-full border border-dashed border-signal/30"><span className="absolute left-1/2 top-0 h-3 w-3 -translate-y-1/2 rounded-full bg-signal shadow-[0_0_30px_8px_rgba(255,180,84,0.4)]" /></div>
+          <div className="absolute inset-10 grid place-items-center rounded-full border border-line bg-gradient-to-br from-surface2 to-base font-display text-8xl font-semibold text-signal">MM</div>
+        </div>
       </section>
-
       <section className="mx-auto max-w-6xl px-6 py-12">
         <StatusBar
           stats={[
@@ -174,27 +177,46 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-16">
-        <div className="mb-8 flex items-end justify-between">
-          <div>
-            <p className="eyebrow">Featured builds</p>
-            <h2 className="mt-2 font-display text-3xl font-semibold text-ink">Selected work</h2>
-          </div>
-          <Link to="/projects" className="font-mono text-xs uppercase tracking-wider text-signal hover:underline">
-            All projects →
-          </Link>
-        </div>
-
-        {!featured ? (
-          <Loader label="Fetching projects" />
-        ) : (
-          <div className="grid gap-6 lg:grid-cols-2">
-            {featured.map((p, i) => (
-              <FeaturedProjectCard key={p.slug} project={p} rank={i + 1} />
-            ))}
+      <section className={wrap}>
+        <Reveal><h2 className={h2}>Selected work</h2></Reveal>
+        {!featured ? <Loader label="Fetching projects" /> : (
+          <div className="mt-12 space-y-16">
+            {featured.map((p, i) => <Reveal key={p.slug} className={`lg:w-4/5 ${i % 2 ? "lg:ml-auto" : ""}`}><FeaturedProjectCard project={p} rank={i + 1} /></Reveal>)}
           </div>
         )}
+        <Link to="/projects" className="btn-ghost mt-12 !rounded-full">See all projects</Link>
       </section>
+
+      <section className={wrap}>
+        <Reveal><h2 className={h2}>Where I have worked</h2></Reveal>
+        <div className="mt-12 border-l border-line">
+          {experience.map((e) => (
+            <Reveal key={e.org + e.period} className="relative pb-12 pl-8">
+              <span className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-signal" />
+              <p className="text-sm text-muted">{e.period}</p>
+              <h3 className="mt-1 font-display text-2xl text-ink">{e.role}</h3>
+              <p className="text-signal">{e.org}</p>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <section className={wrap}>
+        <Reveal><h2 className={h2}>What I work with</h2></Reveal>
+        <div className="mt-12 divide-y divide-line border-y border-line">
+          {Object.entries(skills).map(([group, list]) => (
+            <Reveal key={group} className="grid gap-4 py-7 md:grid-cols-[1fr_2fr]">
+              <h3 className="font-display text-xl text-ink">{group}</h3>
+              <div className="flex flex-wrap gap-2">{list.map((x) => <span key={x} className="rounded-full border border-line px-4 py-1.5 text-sm text-muted transition hover:-translate-y-1 hover:border-signal hover:text-signal">{x}</span>)}</div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
+      <Reveal className={wrap + " text-center"}>
+        <h2 className="font-display text-5xl font-semibold tracking-tighter text-ink sm:text-7xl">Have a project in mind?</h2>
+        <Link to="/contact" className="btn mt-10 !rounded-full !px-10 !py-4">Start a conversation</Link>
+      </Reveal>
     </div>
   );
 }

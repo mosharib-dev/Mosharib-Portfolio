@@ -1,3 +1,4 @@
+import LeadFields from "../components/LeadFields";
 import { useState } from "react";
 import SectionHeading from "../components/SectionHeading";
 import { profile } from "../data/profile";
@@ -63,6 +64,7 @@ export default function Contact() {
           />
         </div>
 
+<LeadFields form={form} onChange={onChange} />
         <button
           type="submit"
           disabled={status === "sending"}

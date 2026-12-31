@@ -35,4 +35,22 @@ router.post("/", requireAuth, async (req, res) => {
   }
 });
 
+router.put("/:id", requireAuth, async (req, res) => {
+  try {
+    const { _id, createdAt, updatedAt, __v, ...data } = req.body;
+    const project = await Project.findByIdAndUpdate(req.params.id, data, { new: true, runValidators: true });
+    project ? res.json(project) : res.status(404).json({ error: "Project not found" });
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
+router.delete("/:id", requireAuth, async (req, res) => {
+  try {
+    (await Project.findByIdAndDelete(req.params.id)) ? res.json({ ok: true }) : res.status(404).json({ error: "Project not found" });
+  } catch {
+    res.status(400).json({ error: "Failed to delete project" });
+  }
+});
+
 export default router;

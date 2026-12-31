@@ -6,7 +6,15 @@ const router = Router();
 
 // Single-owner login: credentials live in env vars, not a database, since
 // there's exactly one admin. POST { email, password } -> { token }.
-router.post("/login", async (req, res) => {
+const tries = new Map();
+const limit = (req, res, next) => {
+  const recent = (tries.get(req.ip) || []).filter((t) => Date.now() - t < 900000);
+  if (recent.length >= 10) return res.status(429).json({ error: "Too many attempts. Try again in 15 minutes." });
+  tries.set(req.ip, [...recent, Date.now()]);
+  next();
+};
+
+router.post("/login", limit, async (req, res) => {
   const { email, password } = req.body;
   const adminEmail = process.env.ADMIN_EMAIL;
   const adminPasswordHash = process.env.ADMIN_PASSWORD_HASH;

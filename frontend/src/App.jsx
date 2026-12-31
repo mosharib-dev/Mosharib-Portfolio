@@ -4,6 +4,8 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import CommandPalette from "./components/CommandPalette";
 import GlowCursor from "./components/GlowCursor";
+import Services from "./pages/Services";
+import Testimonials from "./pages/Testimonials";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Projects from "./pages/Projects";
@@ -21,6 +23,7 @@ export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const location = useLocation();
 
+  const isAdmin = location.pathname.startsWith("/admin");
   const closePalette = useCallback(() => setPaletteOpen(false), []);
 
   useEffect(() => {
@@ -37,12 +40,14 @@ export default function App() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <GlowCursor />
-      <Navbar onOpenPalette={() => setPaletteOpen(true)} />
+      {!isAdmin && <GlowCursor />}
+      {!isAdmin && <Navbar onOpenPalette={() => setPaletteOpen(true)} />}
       <main className="flex-1">
         <div key={location.pathname} className="animate-page-fade">
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/testimonials" element={<Testimonials />} />
             <Route path="/about" element={<About />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/projects/:slug" element={<ProjectDetail />} />
@@ -57,8 +62,8 @@ export default function App() {
           </Routes>
         </div>
       </main>
-      <Footer />
-      <CommandPalette open={paletteOpen} onClose={closePalette} />
+      {!isAdmin && <Footer />}
+      {!isAdmin && <CommandPalette open={paletteOpen} onClose={closePalette} />}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import Markdown from "../components/Markdown";
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import client from "../api/client";
@@ -33,7 +34,7 @@ export default function BlogPost() {
       </Link>
       <p className="eyebrow mt-6">{new Date(post.publishedAt).toLocaleDateString()}</p>
       <h1 className="mt-2 font-display text-4xl font-semibold text-ink">{post.title}</h1>
-      <div className="mt-8 whitespace-pre-line leading-relaxed text-ink/90">{post.content}</div>
+      <div className="mt-8 leading-relaxed text-ink/90"><Markdown text={post.content} /></div>
     </article>
   );
 }

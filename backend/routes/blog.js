@@ -13,9 +13,14 @@ router.get("/", async (req, res) => {
   }
 });
 
+router.get("/all", requireAuth, async (req, res) => {
+  try { res.json(await BlogPost.find().sort({ updatedAt: -1 })); }
+  catch { res.status(500).json({ error: "Failed to load posts" }); }
+});
+
 router.get("/:slug", async (req, res) => {
   try {
-    const post = await BlogPost.findOne({ slug: req.params.slug });
+    const post = await BlogPost.findOne({ slug: req.params.slug, published: true });
     if (!post) return res.status(404).json({ error: "Post not found" });
     res.json(post);
   } catch (err) {
@@ -30,6 +35,18 @@ router.post("/", requireAuth, async (req, res) => {
   } catch (err) {
     res.status(400).json({ error: err.message });
   }
+});
+
+router.put("/:id", requireAuth, async (req, res) => {
+  try {
+    const post = await BlogPost.findByIdAndUpdate(req.params.id, req.body, { new: true, runValidators: true });
+    post ? res.json(post) : res.status(404).json({ error: "Post not found" });
+  } catch (err) { res.status(400).json({ error: err.message }); }
+});
+
+router.delete("/:id", requireAuth, async (req, res) => {
+  try { (await BlogPost.findByIdAndDelete(req.params.id)) ? res.json({ ok: true }) : res.status(404).json({ error: "Post not found" }); }
+  catch { res.status(400).json({ error: "Failed to delete post" }); }
 });
 
 export default router;

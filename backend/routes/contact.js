@@ -5,14 +5,26 @@ import requireAuth from "../middleware/requireAuth.js";
 
 const router = Router();
 
-router.post("/", async (req, res) => {
+const hits = new Map();
+const limit = (req, res, next) => {
+  const now = Date.now(), recent = (hits.get(req.ip) || []).filter((t) => now - t < 900000);
+  if (recent.length >= 5) return res.status(429).json({ error: "Too many messages. Try again in 15 minutes." });
+  hits.set(req.ip, [...recent, now]);
+  next();
+};
+
+router.post("/", limit, async (req, res) => {
+  if (req.body.website) return res.status(201).json({ ok: true }); // honeypot
   const { name, email, subject, message } = req.body;
   if (!name || !email || !message) {
     return res.status(400).json({ error: "name, email, and message are required" });
   }
 
+  let saved = false;
   try {
-    await Contact.create({ name, email, subject, message });
+    const { phone, company, service, budget, timeline } = req.body;
+    await Contact.create({ name, email, subject, message, phone, company, service, budget, timeline });
+    saved = true;
 
     if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
       const transporter = nodemailer.createTransport({
@@ -33,6 +45,8 @@ router.post("/", async (req, res) => {
 
     res.status(201).json({ ok: true });
   } catch (err) {
+    console.error(err.message);
+    if (saved) return res.status(201).json({ ok: true });
     res.status(500).json({ error: "Could not send message. Please try again." });
   }
 });
@@ -68,6 +82,16 @@ router.delete("/:id", requireAuth, async (req, res) => {
     res.json({ ok: true });
   } catch (err) {
     res.status(400).json({ error: "Failed to delete message" });
+  }
+});
+
+router.patch("/:id", requireAuth, async (req, res) => {
+  const { status, priority, notes, followUp } = req.body;
+  try {
+    const lead = await Contact.findByIdAndUpdate(req.params.id, { status, priority, notes, followUp }, { new: true, runValidators: true });
+    lead ? res.json(lead) : res.status(404).json({ error: "Lead not found" });
+  } catch {
+    res.status(400).json({ error: "Failed to update lead" });
   }
 });
 
